@@ -1,0 +1,16 @@
+#!name=易班 · 网薪签到
+#!desc=打开易班的网薪签到页自动更新 CK。每天定时签到，CK 失效时通知，重新进入签到页可补签当天。
+#!category=签到
+#!author=mihomoQ
+#!homepage=https://github.com/mihomoQ/Surge
+#!version=1.0.0
+#!arguments=hour:8,minute:0
+#!arguments-desc=按设备本地时间执行。hour 填 0 到 23，minute 填 0 到 59，默认每天 08:00。
+
+[Script]
+易班网薪-更新CK = type=http-response,pattern=^https://www\.yibanyun\.cn(?::443)?/app/sign(?:/signin)?/?(?:\?.*)?$,requires-body=true,full-header-mode=true,max-size=131072,timeout=12,script-path=https://raw.githubusercontent.com/mihomoQ/Surge/main/Module/Task/YibanSign/YibanSign.js,script-update-interval=86400,argument=capture
+易班网薪-定时签到 = type=cron,cronexp="{{{minute}}} {{{hour}}} * * *",wake-system=true,timeout=15,script-path=https://raw.githubusercontent.com/mihomoQ/Surge/main/Module/Task/YibanSign/YibanSign.js,script-update-interval=86400,argument=sign
+易班网薪-清除本机记录 = type=generic,script-path=https://raw.githubusercontent.com/mihomoQ/Surge/main/Module/Task/YibanSign/YibanSign.js,script-update-interval=86400,argument=clear
+
+[MITM]
+hostname = %APPEND% www.yibanyun.cn
